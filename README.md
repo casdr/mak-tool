@@ -6,7 +6,11 @@ Microsoft has made the Volume Activation Management Tool to check license usage.
 
 ## Dependencies
 
-This tool requires python3, lxml and requests to function.
+This tool requires Python 3.9+, lxml and requests:
+
+```
+$ pip install -r requirements.txt
+```
 
 ## Usage
 
@@ -15,6 +19,16 @@ Standalone tool:
 
 Nagios check:
 ```$ python3 check_mak.py product_key_id warning_limit critical_limit```
+
+The Nagios check also outputs performance data (`activations=<n>;<warn>;<crit>;0`).
+
+## TLS verification
+
+The activation service uses a certificate issued by the *Microsoft Root Certificate Authority 2011*, which is not part of the public CA bundles, so certificate verification is disabled by default. To enable it, save that root certificate as a PEM file and point `MAK_CA_BUNDLE` at it:
+
+```
+$ MAK_CA_BUNDLE=/path/to/microsoft-root-2011.pem python3 mak.py product_key_id
+```
 
 ## Nagios command example
 
